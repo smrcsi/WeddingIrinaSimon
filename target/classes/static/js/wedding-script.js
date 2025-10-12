@@ -356,6 +356,35 @@ function initAnimations() {
     });
 }
 
+// Dedicated function for RSVP button scrolling
+function scrollToRSVP(event) {
+    event.preventDefault();
+    const rsvpSection = document.getElementById('rsvp');
+
+    if (rsvpSection) {
+        const headerOffset = 80; // Account for fixed navbar
+        const elementPosition = rsvpSection.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
+
+        // Update URL hash
+        if (history.pushState) {
+            history.pushState(null, null, '#rsvp');
+        }
+
+        // Optional: Add a slight highlight effect to the RSVP section
+        rsvpSection.style.transition = 'all 0.3s ease';
+        rsvpSection.style.transform = 'scale(1.01)';
+        setTimeout(() => {
+            rsvpSection.style.transform = 'scale(1)';
+        }, 300);
+    }
+}
+
 // Utility Functions
 function showNotification(message, type = 'success') {
     const notification = document.createElement('div');
