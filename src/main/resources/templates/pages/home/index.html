@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Wedding - John & Jane</title>
+    <title th:text="#{hero.title} + ' - Wedding'">Our Wedding - John & Jane</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="/css/wedding-style.css" rel="stylesheet">
@@ -20,7 +20,7 @@
     <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="#hero">
-                <i class="fas fa-heart text-rose"></i> Our Wedding
+                <i class="fas fa-heart text-rose"></i> <span th:text="#{hero.title}">Our Wedding</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -28,19 +28,29 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="#hero">Home</a>
+                        <a class="nav-link" href="#hero" th:text="#{nav.home}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#details">Wedding Details</a>
+                        <a class="nav-link" href="#details" th:text="#{nav.details}">Wedding Details</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#gallery">Gallery</a>
+                        <a class="nav-link" href="#gallery" th:text="#{nav.gallery}">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#rsvp">RSVP</a>
+                        <a class="nav-link" href="#rsvp" th:text="#{nav.rsvp}">RSVP</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#guests">Guest List</a>
+                        <a class="nav-link" href="#guests" th:text="#{nav.guests}">Guest List</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe"></i> <span th:text="#{nav.language}">Language</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{''(lang=en)}">🇺🇸 English</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang=it)}">🇮🇹 Italiano</a></li>
+                            <li><a class="dropdown-item" th:href="@{''(lang=cs)}">🇨🇿 Čeština</a></li>
+                        </ul>
                     </li>
                 </ul>
             </div>
@@ -52,14 +62,14 @@
         <div class="container text-center">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <h1 class="hero-title">Irina <span class="text-rose">&</span> Šimon</h1>
-                    <h3 class="hero-subtitle">are getting married!</h3>
-                    <p class="lead mb-4">Join us as at our wedding</p>
+                    <h1 class="hero-title" th:text="#{hero.title}">Irina & Šimon</h1>
+                    <h3 class="hero-subtitle" th:text="#{hero.subtitle}">are getting married!</h3>
+                    <p class="lead mb-4" th:text="#{hero.description}">Join us as at our wedding</p>
                     <div class="wedding-date">
-                        <h4>July 4, 2026</h4>
-                        <p>Statek na Stránce, Zápy</p>
+                        <h4 th:text="#{hero.date}">July 4, 2026</h4>
+                        <p th:text="#{hero.location}">Statek na Stránce, Zápy</p>
                     </div>
-                    <button type="button" class="btn btn-primary btn-lg mt-3" onclick="scrollToRSVP(event)">RSVP Now</button>
+                    <button type="button" class="btn btn-primary btn-lg mt-3" onclick="scrollToRSVP(event)" th:text="#{hero.rsvp.button}">RSVP Now</button>
                 </div>
             </div>
         </div>
@@ -69,25 +79,25 @@
     <!-- Countdown Timer -->
     <section class="countdown-section py-5 bg-light">
         <div class="container text-center">
-            <h2 class="mb-4">Countdown to Our Big Day</h2>
+            <h2 class="mb-4" th:text="#{countdown.title}">Countdown to Our Big Day</h2>
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <div id="countdown" class="countdown-timer">
                         <div class="time-unit">
                             <span id="days">0</span>
-                            <label>Days</label>
+                            <label th:text="#{countdown.days}">Days</label>
                         </div>
                         <div class="time-unit">
                             <span id="hours">0</span>
-                            <label>Hours</label>
+                            <label th:text="#{countdown.hours}">Hours</label>
                         </div>
                         <div class="time-unit">
                             <span id="minutes">0</span>
-                            <label>Minutes</label>
+                            <label th:text="#{countdown.minutes}">Minutes</label>
                         </div>
                         <div class="time-unit">
                             <span id="seconds">0</span>
-                            <label>Seconds</label>
+                            <label th:text="#{countdown.seconds}">Seconds</label>
                         </div>
                     </div>
                 </div>
@@ -100,8 +110,8 @@
         <div class="container">
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8 text-center">
-                    <h2 class="section-title">Wedding Details</h2>
-                    <p class="section-subtitle">When and where we'll celebrate</p>
+                    <h2 class="section-title" th:text="#{details.title}">Wedding Details</h2>
+                    <p class="section-subtitle" th:text="#{details.subtitle}">When and where we'll celebrate</p>
                 </div>
             </div>
             <div class="row">
@@ -110,9 +120,9 @@
                         <div class="detail-icon">
                             <i class="fas fa-calendar-alt"></i>
                         </div>
-                        <h4>When</h4>
-                        <p>Saturday, 4th July, 2026</p>
-                        <p>Ceremony: 12:00 <br> The End: Who Knows</p>
+                        <h4 th:text="#{details.when.title}">When</h4>
+                        <p th:text="#{details.when.date}">Saturday, 4th July, 2026</p>
+                        <p><span th:text="#{details.when.ceremony}">Ceremony: 12:00</span> <br> <span th:text="#{details.when.end}">The End: Who Knows</span></p>
                     </div>
                 </div>
                 <div class="col-lg-3 mb-4">
@@ -120,10 +130,10 @@
                         <div class="detail-icon">
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
-                        <h4>Where</h4>
-                        <p>Statek na Stránce</p>
-                        <p>Zápy 198<br>Zápy, Czechia</p>
-                        <a href="https://www.google.com/maps/place/Statek+na+Str%C3%A1nce/@50.162619,14.6817889,17z/data=!4m6!3m5!1s0x470bf3dbc678d4d1:0x72674a7b2b67a7b7!8m2!3d50.1626328!4d14.6828725!16s%2Fg%2F11w3hd19fj?hl=en&entry=ttu&g_ep=EgoyMDI1MTAwOC4wIKXMDSoASAFQAw%3D%3D" class="btn btn-outline-primary btn-sm mt-2">Get Directions</a>
+                        <h4 th:text="#{details.where.title}">Where</h4>
+                        <p th:text="#{details.where.venue}">Statek na Stránce</p>
+                        <p th:utext="#{details.where.address}">Zápy 198<br>Zápy, Czechia</p>
+                        <a href="https://www.google.com/maps/place/Statek+na+Str%C3%A1nce/@50.162619,14.6817889,17z/data=!4m6!3m5!1s0x470bf3dbc678d4d1:0x72674a7b2b67a7b7!8m2!3d50.1626328!4d14.6828725!16s%2Fg%2F11w3hd19fj?hl=en&entry=ttu&g_ep=EgoyMDI1MTAwOC4wIKXMDSoASAFQAw%3D%3D" class="btn btn-outline-primary btn-sm mt-2" th:text="#{details.where.directions}">Get Directions</a>
                     </div>
                 </div>
                 <div class="col-lg-3 mb-4">
@@ -131,9 +141,8 @@
                         <div class="detail-icon">
                             <i class="fas fa-tshirt"></i>
                         </div>
-                        <h4>Dress Code</h4>
-                        <p>We kindly request semi-formal / cocktail / formal attire for our celebration.
-                        </p>
+                        <h4 th:text="#{details.dress.title}">Dress Code</h4>
+                        <p th:text="#{details.dress.description}">We kindly request semi-formal / cocktail / formal attire for our celebration.</p>
                     </div>
                 </div>
                 <div class="col-lg-3 mb-4">
@@ -141,16 +150,15 @@
                         <div class="detail-icon">
                             <i class="fas fa-gift"></i>
                         </div>
-                        <h4>Gift Information</h4>
+                        <h4 th:text="#{details.gift.title}">Gift Information</h4>
                         <div class="gift-info">
                             <table class="table table-sm table-borderless text-start mt-3">
                                 <tbody>
                                     <tr>
-                                        <td><strong>Your presence at our wedding is the greatest gift of all.
-                                        </strong></td>
+                                        <td><strong th:text="#{details.gift.presence}">Your presence at our wedding is the greatest gift of all.</strong></td>
                                     </tr>
                                     <tr>
-                                        <td>However, if you wish to honor us with a gift, a contribution toward our future together would be greatly appreciated.</td>
+                                        <td th:text="#{details.gift.contribution}">However, if you wish to honor us with a gift, a contribution toward our future together would be greatly appreciated.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -166,8 +174,8 @@
         <div class="container">
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8 text-center">
-                    <h2 class="section-title">Gallery</h2>
-                    <p class="section-subtitle">Memories we've shared together</p>
+                    <h2 class="section-title" th:text="#{gallery.title}">Gallery</h2>
+                    <p class="section-subtitle" th:text="#{gallery.subtitle}">Memories we've shared together</p>
                 </div>
             </div>
             <div class="row">
@@ -210,40 +218,40 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
-                    <h2 class="section-title mb-4">RSVP</h2>
-                    <p class="section-subtitle mb-5">Please let us know if you can make it</p>
+                    <h2 class="section-title mb-4" th:text="#{rsvp.title}">RSVP</h2>
+                    <p class="section-subtitle mb-5" th:text="#{rsvp.subtitle}">Please let us know if you can make it</p>
                     <form id="rsvpForm" class="rsvp-form" th:action="@{/guests/new}" method="post" th:object="${guestDTO}">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <input type="text" class="form-control" th:field="*{guest1}" placeholder="Guest 1 Name" required>
+                                <input type="text" class="form-control" th:field="*{guest1}" th:placeholder="#{rsvp.guest1}" required>
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('guest1')}" th:errors="*{guest1}"></div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <input type="text" class="form-control" th:field="*{guest2}" placeholder="Guest 2 Name (Optional)">
+                                <input type="text" class="form-control" th:field="*{guest2}" th:placeholder="#{rsvp.guest2}">
                                 <div class="invalid-feedback" th:if="${#fields.hasErrors('guest2')}" th:errors="*{guest2}"></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <input type="number" class="form-control" th:field="*{kidsAmount}" placeholder="Number of Kids" min="0" max="10">
+                                <input type="number" class="form-control" th:field="*{kidsAmount}" th:placeholder="#{rsvp.kids}" min="0" max="10">
                             </div>
                             <div class="col-md-6 mb-3">
                                 <select class="form-control" th:field="*{attending}" required>
-                                    <option value="">Will you attend?</option>
-                                    <option value="true">Yes, I'll be there!</option>
-                                    <option value="false">Sorry, can't make it</option>
+                                    <option value="" th:text="#{rsvp.attending}">Will you attend?</option>
+                                    <option value="true" th:text="#{rsvp.attending.yes}">Yes, I'll be there!</option>
+                                    <option value="false" th:text="#{rsvp.attending.no}">Sorry, can't make it</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <input type="text" class="form-control" th:field="*{foodRestrictions}" placeholder="Food Restrictions">
+                                <input type="text" class="form-control" th:field="*{foodRestrictions}" th:placeholder="#{rsvp.food.restrictions}">
                             </div>
                         </div>
                         <div class="mb-3">
-                            <textarea class="form-control" th:field="*{additionalComment}" rows="3" placeholder="Additional comments or special requests"></textarea>
+                            <textarea class="form-control" th:field="*{additionalComment}" rows="3" th:placeholder="#{rsvp.additional.comments}"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-light btn-lg">Send RSVP</button>
+                        <button type="submit" class="btn btn-light btn-lg" th:text="#{rsvp.submit}">Send RSVP</button>
                     </form>
                 </div>
             </div>
@@ -255,8 +263,8 @@
         <div class="container">
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8 text-center">
-                    <h2 class="section-title">Our Guests</h2>
-                    <p class="section-subtitle">Who's celebrating with us</p>
+                    <h2 class="section-title" th:text="#{guests.title}">Our Guests</h2>
+                    <p class="section-subtitle" th:text="#{guests.subtitle}">Who's celebrating with us</p>
                 </div>
             </div>
             <div class="row">
@@ -266,18 +274,18 @@
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Status</th>
-                                        <th>Kids</th>
+                                        <th th:text="#{guests.table.name}">Name</th>
+                                        <th th:text="#{guests.table.status}">Status</th>
+                                        <th th:text="#{guests.table.kids}">Kids</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr th:each="guest : ${guest}">
                                         <td th:text="${guest.guest1 + (guest.guest2 != null and guest.guest2 != '' ? ' & ' + guest.guest2 : '')}"></td>
                                         <td>
-                                            <span th:if="${guest.attending != null and guest.attending}" class="badge bg-success">Attending</span>
-                                            <span th:if="${guest.attending != null and !guest.attending}" class="badge bg-danger">Not Attending</span>
-                                            <span th:if="${guest.attending == null}" class="badge bg-secondary">Unknown</span>
+                                            <span th:if="${guest.attending != null and guest.attending}" class="badge bg-success" th:text="#{guests.status.attending}">Attending</span>
+                                            <span th:if="${guest.attending != null and !guest.attending}" class="badge bg-danger" th:text="#{guests.status.not.attending}">Not Attending</span>
+                                            <span th:if="${guest.attending == null}" class="badge bg-secondary" th:text="#{guests.status.unknown}">Unknown</span>
                                         </td>
                                         <td th:text="${guest.kidsAmount != null ? guest.kidsAmount : 0}"></td>
                                     </tr>
@@ -293,7 +301,7 @@
     <!-- Footer -->
     <footer class="py-4 bg-dark text-white text-center">
         <div class="container">
-            <p>&copy; 2026 Irina & Šimon's Wedding. Made with <i class="fas fa-heart text-rose"></i></p>
+            <p>&copy; 2026 <span th:text="#{footer.copyright}">Irina & Šimon's Wedding. Made with</span> <i class="fas fa-heart text-rose"></i></p>
         </div>
     </footer>
 
