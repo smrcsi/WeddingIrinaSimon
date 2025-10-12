@@ -9,7 +9,7 @@ import wedding.models.dto.GuestDTO;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-10-12T18:32:37+0200",
+    date = "2025-10-12T21:48:22+0200",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.16 (Eclipse Adoptium)"
 )
 @Component

@@ -1,10 +1,12 @@
-wedding\data\repositories\GuestRepository.class
-wedding\models\dto\mappers\GuestMapperImpl.class
 wedding\controllers\AuthController.class
 wedding\Main.class
 wedding\models\dto\mappers\GuestMapper.class
-wedding\models\services\GuestService.class
+wedding\config\WebConfig.class
 wedding\controllers\HomeController.class
+wedding\data\repositories\GuestRepository.class
+wedding\models\dto\mappers\GuestMapperImpl.class
+wedding\controllers\LanguageController.class
+wedding\models\services\GuestService.class
 wedding\data\entities\GuestEntity.class
 wedding\models\dto\GuestDTO.class
 wedding\controllers\GuestController.class
