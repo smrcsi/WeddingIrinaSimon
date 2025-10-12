@@ -1,6 +1,10 @@
 // Wedding Script JavaScript
 
+// Add immediate console log to verify script loading
+console.log('Wedding script loaded successfully!');
+
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing wedding components...');
     // Initialize all components
     initCountdown();
     initSmoothScrolling();
@@ -8,6 +12,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initGalleryLightbox();
     initFormValidation();
     initAnimations();
+
+    // Verify RSVP function is available
+    console.log('scrollToRSVP function available:', typeof scrollToRSVP === 'function');
 });
 
 // Countdown Timer
@@ -356,14 +363,17 @@ function initAnimations() {
     });
 }
 
-// Dedicated function for RSVP button scrolling
+// RSVP Scroll Function - This is the missing function that the HTML button calls
 function scrollToRSVP(event) {
-    event.preventDefault();
-    const rsvpSection = document.getElementById('rsvp');
+    console.log('scrollToRSVP function called');
+    if (event) {
+        event.preventDefault();
+    }
 
-    if (rsvpSection) {
-        const headerOffset = 80; // Account for fixed navbar
-        const elementPosition = rsvpSection.getBoundingClientRect().top;
+    const target = document.getElementById('rsvp');
+    if (target) {
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
         window.scrollTo({
@@ -371,19 +381,22 @@ function scrollToRSVP(event) {
             behavior: 'smooth'
         });
 
-        // Update URL hash
-        if (history.pushState) {
-            history.pushState(null, null, '#rsvp');
-        }
+        console.log('Successfully scrolled to RSVP section');
 
-        // Optional: Add a slight highlight effect to the RSVP section
-        rsvpSection.style.transition = 'all 0.3s ease';
-        rsvpSection.style.transform = 'scale(1.01)';
+        // Optional: Focus on the first form input after scrolling
         setTimeout(() => {
-            rsvpSection.style.transform = 'scale(1)';
-        }, 300);
+            const firstInput = target.querySelector('input');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }, 800);
+    } else {
+        console.error('RSVP section not found!');
     }
 }
+
+// Make scrollToRSVP function globally available
+window.scrollToRSVP = scrollToRSVP;
 
 // Utility Functions
 function showNotification(message, type = 'success') {
