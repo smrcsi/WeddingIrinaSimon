@@ -25,12 +25,12 @@ public class GuestController {
 
     private boolean isAuthenticated(HttpSession session) {
         Boolean authenticated = (Boolean) session.getAttribute("authenticated");
-        return authenticated != null && authenticated;
+        return authenticated == null || !authenticated;
     }
 
     @GetMapping
     public String renderIndex(HttpSession session, Model model) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
         List<GuestDTO> guests = guestService.getAll();
@@ -41,7 +41,7 @@ public class GuestController {
 
     @GetMapping("new")
     public String renderCreateForm(HttpSession session, @ModelAttribute GuestDTO guest, Model model) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
         List<GuestDTO> guests = guestService.getAll();
@@ -57,7 +57,7 @@ public class GuestController {
             RedirectAttributes redirectAttributes,
             Model model
     ) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
 
@@ -83,7 +83,7 @@ public class GuestController {
             @PathVariable long guestId,
             Model model
     ) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
 
@@ -95,13 +95,13 @@ public class GuestController {
         return "pages/home/index";
     }
 
-    @GetMapping("editovat/{guestId}")
+    @GetMapping("edit/{guestId}")
     public String renderEditForm(
             HttpSession session,
             @PathVariable Long guestId,
             Model model
     ) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
 
@@ -113,7 +113,7 @@ public class GuestController {
         return "pages/home/index";
     }
 
-    @PostMapping("editovat/{guestId}")
+    @PostMapping("edit/{guestId}")
     public String editGuest(
             HttpSession session,
             @PathVariable long guestId,
@@ -122,7 +122,7 @@ public class GuestController {
             RedirectAttributes redirectAttributes,
             Model model
     ) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
 
@@ -146,7 +146,7 @@ public class GuestController {
             @PathVariable long guestId,
             RedirectAttributes redirectAttributes
     ) {
-        if (!isAuthenticated(session)) {
+        if (isAuthenticated(session)) {
             return "redirect:/login";
         }
 
