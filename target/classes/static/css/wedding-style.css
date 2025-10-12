@@ -132,12 +132,8 @@ h1, h2, h3, h4, h5, h6 {
                 url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
     position: relative;
     color: white;
-    /* Ensure section itself is interactive */
-    pointer-events: auto;
-    touch-action: manipulation;
 }
 
 .hero-overlay {
@@ -151,79 +147,32 @@ h1, h2, h3, h4, h5, h6 {
     z-index: 1;
 }
 
-/* Ensure hero content is above the overlay and fully interactive */
+/* Ensure hero content is above the overlay */
 .hero-section .container {
     position: relative;
     z-index: 10;
-    pointer-events: auto;
-    /* Ensure container takes full height for proper centering */
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
+    pointer-events: auto; /* Ensure container can receive events */
 }
 
-/* Make all text content interactive for selection */
-.hero-section .row,
-.hero-section .col-lg-8,
-.hero-section h1,
-.hero-section h3,
-.hero-section p,
-.hero-section .lead {
-    position: relative;
-    z-index: 10;
-    pointer-events: auto;
-}
-
-/* Ensure all interactive elements in hero are fully clickable */
+/* Ensure all interactive elements in hero are clickable */
 .hero-section .btn,
 .hero-section a,
 .hero-section button,
 .hero-section input,
 .hero-section select,
-.hero-section textarea,
-.hero-section [onclick],
-.hero-section [data-bs-toggle],
-.hero-section .clickable {
+.hero-section textarea {
     position: relative;
     z-index: 15;
     pointer-events: auto !important;
     cursor: pointer;
-    /* Better touch targets for mobile */
-    min-height: 44px;
-    min-width: 44px;
-    /* Prevent text selection on buttons */
-    user-select: none;
-    /* Better touch response */
-    touch-action: manipulation;
-    /* Ensure button is always visible */
-    opacity: 1 !important;
-    visibility: visible !important;
 }
 
-/* Enhanced button styling for better visibility and interaction */
+/* Specific button styling to ensure it's always interactive */
 .hero-section .btn {
     display: inline-block;
-    position: relative;
-    z-index: 20;
-    border: none;
-    outline: none;
-    /* Ensure button stands out */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    /* Prevent any overlay interference */
-    isolation: isolate;
+    user-select: none;
 }
 
-/* Enhanced hover and focus states */
-.hero-section .btn:hover,
-.hero-section .btn:focus,
-.hero-section .btn:active {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    z-index: 25;
-}
-
-/* Ensure wedding date box is interactive */
 .wedding-date {
     background: rgba(255,255,255,0.15);
     backdrop-filter: blur(10px);
@@ -234,8 +183,12 @@ h1, h2, h3, h4, h5, h6 {
     position: relative;
     z-index: 10;
     pointer-events: auto;
-    /* Better mobile interaction */
-    touch-action: manipulation;
+}
+
+.wedding-date h4 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--gold-color);
 }
 
 /* Countdown Timer */
@@ -587,25 +540,6 @@ footer .text-rose {
     .wedding-date h4 {
         font-size: 1.5rem;
     }
-
-    /* Hero Section - Enhanced Responsiveness */
-    .hero-section {
-        background-attachment: scroll;
-        /* Ensure mobile touch works */
-        -webkit-touch-callout: default;
-        -webkit-user-select: text;
-        -khtml-user-select: text;
-        -moz-user-select: text;
-        -ms-user-select: text;
-        user-select: text;
-    }
-
-    .hero-section .btn {
-        /* Larger touch targets on mobile */
-        min-height: 48px;
-        padding: 15px 35px;
-        font-size: 1rem;
-    }
 }
 
 @media (max-width: 576px) {
@@ -642,27 +576,4 @@ html {
 
 @keyframes spin {
     to { transform: rotate(360deg); }
-}
-
-/* Debug styling - remove after testing */
-.hero-section .btn {
-    /* Temporary: make button more visible for testing */
-    background: linear-gradient(45deg, var(--rose-color), var(--rose-dark)) !important;
-    color: white !important;
-    border: 2px solid rgba(255,255,255,0.3) !important;
-}
-
-/* Ensure no other elements can interfere */
-.hero-section * {
-    /* Reset any potential pointer-events interference */
-}
-
-.hero-section .btn * {
-    pointer-events: none; /* Prevent child elements from interfering */
-}
-
-/* Force button to be on top */
-.hero-section .btn {
-    position: relative !important;
-    z-index: 9999 !important;
 }

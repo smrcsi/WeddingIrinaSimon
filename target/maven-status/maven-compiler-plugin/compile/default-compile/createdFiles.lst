@@ -1,5 +1,6 @@
 wedding\data\repositories\GuestRepository.class
 wedding\models\dto\mappers\GuestMapperImpl.class
+wedding\controllers\AuthController.class
 wedding\Main.class
 wedding\models\dto\mappers\GuestMapper.class
 wedding\models\services\GuestService.class

@@ -223,12 +223,21 @@ function createLightbox(src, alt) {
         lightbox.style.opacity = '1';
     }, 10);
 
+    // Store original overflow value
+    const originalOverflow = document.body.style.overflow;
+
     // Close functionality
     const closeBtn = lightbox.querySelector('.lightbox-close');
     const closeLightbox = () => {
         lightbox.style.opacity = '0';
+
+        // Immediately restore scrolling
+        document.body.style.overflow = originalOverflow;
+
         setTimeout(() => {
-            document.body.removeChild(lightbox);
+            if (document.body.contains(lightbox)) {
+                document.body.removeChild(lightbox);
+            }
         }, 300);
     };
 
@@ -239,15 +248,17 @@ function createLightbox(src, alt) {
         }
     });
 
-    // Prevent body scroll
-    document.body.style.overflow = 'hidden';
-
-    // Restore body scroll when closed
-    lightbox.addEventListener('transitionend', function() {
-        if (lightbox.style.opacity === '0') {
-            document.body.style.overflow = '';
+    // Add keyboard support for closing with Escape key
+    const handleKeyDown = (e) => {
+        if (e.key === 'Escape') {
+            closeLightbox();
+            document.removeEventListener('keydown', handleKeyDown);
         }
-    });
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Prevent body scroll only after storing original value
+    document.body.style.overflow = 'hidden';
 }
 
 // Form Validation and Enhancement
@@ -357,7 +368,7 @@ function initAnimations() {
     const animatedElements = document.querySelectorAll('.detail-card, .gallery-item, .timeline-item');
     animatedElements.forEach((el, index) => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(50px)';
+        el.style.transform = 'translateY(30px)';
         el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
         observer.observe(el);
     });

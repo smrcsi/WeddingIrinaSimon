@@ -5,5 +5,6 @@ D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\controllers\Home
 D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\models\services\GuestService.java
 D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\Main.java
 D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\data\repositories\GuestRepository.java
+D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\controllers\AuthController.java
 D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\models\dto\mappers\GuestMapper.java
 D:\IntelliJProjects\WeddingWeb\WeddingWeb\src\main\java\wedding\data\entities\GuestEntity.java
