@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Countdown Timer
 function initCountdown() {
-    const weddingDate = new Date('2024-12-15T16:00:00').getTime();
+    const weddingDate = new Date('2026-07-04T12:00:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
