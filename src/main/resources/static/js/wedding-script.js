@@ -1,6 +1,10 @@
 // Wedding Script JavaScript
 
+// Add immediate console log to verify script loading
+console.log('Wedding script loaded successfully!');
+
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing wedding components...');
     // Initialize all components
     initCountdown();
     initSmoothScrolling();
@@ -8,6 +12,9 @@ document.addEventListener('DOMContentLoaded', function() {
     initGalleryLightbox();
     initFormValidation();
     initAnimations();
+
+    // Verify RSVP function is available
+    console.log('scrollToRSVP function available:', typeof scrollToRSVP === 'function');
 });
 
 // Countdown Timer
