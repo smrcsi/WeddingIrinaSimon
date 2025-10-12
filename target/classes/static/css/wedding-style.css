@@ -143,6 +143,34 @@ h1, h2, h3, h4, h5, h6 {
     right: 0;
     bottom: 0;
     background: linear-gradient(45deg, rgba(233, 30, 99, 0.1), rgba(255, 215, 0, 0.1));
+    pointer-events: none; /* Allow clicks to pass through the overlay */
+    z-index: 1;
+}
+
+/* Ensure hero content is above the overlay */
+.hero-section .container {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto; /* Ensure container can receive events */
+}
+
+/* Ensure all interactive elements in hero are clickable */
+.hero-section .btn,
+.hero-section a,
+.hero-section button,
+.hero-section input,
+.hero-section select,
+.hero-section textarea {
+    position: relative;
+    z-index: 15;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+/* Specific button styling to ensure it's always interactive */
+.hero-section .btn {
+    display: inline-block;
+    user-select: none;
 }
 
 .wedding-date {
@@ -152,6 +180,9 @@ h1, h2, h3, h4, h5, h6 {
     padding: 30px;
     margin: 30px 0;
     border: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
 }
 
 .wedding-date h4 {
