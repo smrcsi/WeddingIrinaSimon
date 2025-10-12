@@ -223,12 +223,21 @@ function createLightbox(src, alt) {
         lightbox.style.opacity = '1';
     }, 10);
 
+    // Store original overflow value
+    const originalOverflow = document.body.style.overflow;
+
     // Close functionality
     const closeBtn = lightbox.querySelector('.lightbox-close');
     const closeLightbox = () => {
         lightbox.style.opacity = '0';
+
+        // Immediately restore scrolling
+        document.body.style.overflow = originalOverflow;
+
         setTimeout(() => {
-            document.body.removeChild(lightbox);
+            if (document.body.contains(lightbox)) {
+                document.body.removeChild(lightbox);
+            }
         }, 300);
     };
 
@@ -239,15 +248,17 @@ function createLightbox(src, alt) {
         }
     });
 
-    // Prevent body scroll
-    document.body.style.overflow = 'hidden';
-
-    // Restore body scroll when closed
-    lightbox.addEventListener('transitionend', function() {
-        if (lightbox.style.opacity === '0') {
-            document.body.style.overflow = '';
+    // Add keyboard support for closing with Escape key
+    const handleKeyDown = (e) => {
+        if (e.key === 'Escape') {
+            closeLightbox();
+            document.removeEventListener('keydown', handleKeyDown);
         }
-    });
+    };
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Prevent body scroll only after storing original value
+    document.body.style.overflow = 'hidden';
 }
 
 // Form Validation and Enhancement
@@ -357,20 +368,23 @@ function initAnimations() {
     const animatedElements = document.querySelectorAll('.detail-card, .gallery-item, .timeline-item');
     animatedElements.forEach((el, index) => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(50px)';
+        el.style.transform = 'translateY(30px)';
         el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
         observer.observe(el);
     });
 }
 
-// Dedicated function for RSVP button scrolling
+// RSVP Scroll Function - This is the missing function that the HTML button calls
 function scrollToRSVP(event) {
-    event.preventDefault();
-    const rsvpSection = document.getElementById('rsvp');
+    console.log('scrollToRSVP function called');
+    if (event) {
+        event.preventDefault();
+    }
 
-    if (rsvpSection) {
-        const headerOffset = 80; // Account for fixed navbar
-        const elementPosition = rsvpSection.getBoundingClientRect().top;
+    const target = document.getElementById('rsvp');
+    if (target) {
+        const headerOffset = 80;
+        const elementPosition = target.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
         window.scrollTo({
@@ -378,19 +392,22 @@ function scrollToRSVP(event) {
             behavior: 'smooth'
         });
 
-        // Update URL hash
-        if (history.pushState) {
-            history.pushState(null, null, '#rsvp');
-        }
+        console.log('Successfully scrolled to RSVP section');
 
-        // Optional: Add a slight highlight effect to the RSVP section
-        rsvpSection.style.transition = 'all 0.3s ease';
-        rsvpSection.style.transform = 'scale(1.01)';
+        // Optional: Focus on the first form input after scrolling
         setTimeout(() => {
-            rsvpSection.style.transform = 'scale(1)';
-        }, 300);
+            const firstInput = target.querySelector('input');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }, 800);
+    } else {
+        console.error('RSVP section not found!');
     }
 }
+
+// Make scrollToRSVP function globally available
+window.scrollToRSVP = scrollToRSVP;
 
 // Utility Functions
 function showNotification(message, type = 'success') {
