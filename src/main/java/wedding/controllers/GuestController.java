@@ -38,7 +38,7 @@ public class GuestController {
     }
 
     @PostMapping("new")
-    public String vytvoritPojistence(
+    public String createGuest(
             @Valid @ModelAttribute GuestDTO guest,
             BindingResult result,
             RedirectAttributes redirectAttributes,
@@ -50,10 +50,17 @@ public class GuestController {
             return "pages/home/index";
         }
 
-        guestService.create(guest);
-        redirectAttributes.addFlashAttribute("success", "Guest created successfully!");
+//        guestService.create(guest);
+//        redirectAttributes.addFlashAttribute("success", "Guest created successfully!");
 
-        return "redirect:/";
+        try {
+            guestService.create(guest);
+            redirectAttributes.addFlashAttribute("success", "Guest created successfully!");
+            return "redirect:/";
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("error", "An error occurred while creating the guest: " + e.getMessage());
+            return "redirect:/";
+        }
     }
 
     @GetMapping("{guestId}")
