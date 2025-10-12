@@ -59,15 +59,15 @@
                         <h4>July 4, 2026</h4>
                         <p>Statek na Stránce, Zápy</p>
                     </div>
-                    <a href="#rsvp" class="btn btn-primary btn-lg mt-3"
+                    <button type="button" class="btn btn-primary btn-lg mt-3"
                        onclick="
                            console.log('RSVP button clicked!');
                            if (typeof scrollToRSVP === 'function') {
                                console.log('Using scrollToRSVP function');
+                               const event = { preventDefault: () => {} };
                                scrollToRSVP(event);
                            } else {
                                console.log('scrollToRSVP not available, using fallback');
-                               event.preventDefault();
                                const target = document.getElementById('rsvp');
                                if (target) {
                                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -76,7 +76,7 @@
                                    console.log('RSVP section not found!');
                                }
                            }
-                       ">RSVP Now</a>
+                       ">RSVP Now</button>
                 </div>
             </div>
         </div>
