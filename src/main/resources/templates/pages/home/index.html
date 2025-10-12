@@ -233,14 +233,8 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <input type="email" class="form-control" th:field="*{email}" placeholder="Email Address" required>
-                                <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
-                            </div>
-                            <div class="col-md-6 mb-3">
                                 <input type="number" class="form-control" th:field="*{kidsAmount}" placeholder="Number of Kids" min="0" max="10">
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="col-md-6 mb-3">
                                 <select class="form-control" th:field="*{attending}" required>
                                     <option value="">Will you attend?</option>
@@ -248,6 +242,8 @@
                                     <option value="false">Sorry, can't make it</option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6 mb-3">
                                 <input type="text" class="form-control" th:field="*{foodRestrictions}" placeholder="Food Restrictions">
                             </div>
@@ -279,37 +275,19 @@
                                 <thead>
                                     <tr>
                                         <th>Name</th>
-                                        <th>Email</th>
                                         <th>Status</th>
                                         <th>Kids</th>
-                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr th:each="guest : ${guest}">
                                         <td th:text="${guest.guest1 + (guest.guest2 != null and guest.guest2 != '' ? ' & ' + guest.guest2 : '')}"></td>
-                                        <td th:text="${guest.email}"></td>
                                         <td>
                                             <span th:if="${guest.attending != null and guest.attending}" class="badge bg-success">Attending</span>
                                             <span th:if="${guest.attending != null and !guest.attending}" class="badge bg-danger">Not Attending</span>
                                             <span th:if="${guest.attending == null}" class="badge bg-secondary">Unknown</span>
                                         </td>
                                         <td th:text="${guest.kidsAmount != null ? guest.kidsAmount : 0}"></td>
-                                        <td>
-                                            <a th:href="@{/guests/{id}(id=${guest.guestId})}" class="btn btn-sm btn-outline-primary">
-                                                <i class="fas fa-eye"></i> View
-                                            </a>
-                                            <a th:href="@{/guests/editovat/{id}(id=${guest.guestId})}" class="btn btn-sm btn-outline-warning">
-                                                <i class="fas fa-edit"></i> Edit
-                                            </a>
-                                            <form th:action="@{/guests/{id}(id=${guest.guestId})}" method="post" style="display: inline-block;">
-                                                <input type="hidden" name="_method" value="DELETE">
-                                                <button type="submit" class="btn btn-sm btn-outline-danger"
-                                                        onclick="return confirm('Are you sure you want to delete this guest?')">
-                                                    <i class="fas fa-trash"></i> Delete
-                                                </button>
-                                            </form>
-                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
