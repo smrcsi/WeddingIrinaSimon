@@ -12,11 +12,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Countdown Timer
 function initCountdown() {
+    // Set wedding date to July 4, 2026 at 12:00 PM (noon)
     const weddingDate = new Date('2026-07-04T12:00:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
         const timeLeft = weddingDate - now;
+
+        // Debug logging to check if countdown is working
+        console.log('Current time:', new Date(now));
+        console.log('Wedding date:', new Date(weddingDate));
+        console.log('Time left (ms):', timeLeft);
 
         if (timeLeft > 0) {
             const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
@@ -24,17 +30,50 @@ function initCountdown() {
             const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
 
+            console.log(`Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`);
+
             // Safely update elements with null checks
             const daysElement = document.getElementById('days');
             const hoursElement = document.getElementById('hours');
             const minutesElement = document.getElementById('minutes');
             const secondsElement = document.getElementById('seconds');
 
-            if (daysElement) daysElement.textContent = days.toString().padStart(2, '0');
-            if (hoursElement) hoursElement.textContent = hours.toString().padStart(2, '0');
-            if (minutesElement) minutesElement.textContent = minutes.toString().padStart(2, '0');
-            if (secondsElement) secondsElement.textContent = seconds.toString().padStart(2, '0');
+            if (daysElement) {
+                daysElement.textContent = days.toString();
+                console.log('Updated days element:', days);
+            } else {
+                console.warn('Days element not found');
+            }
+
+            if (hoursElement) {
+                hoursElement.textContent = hours.toString().padStart(2, '0');
+                console.log('Updated hours element:', hours);
+            } else {
+                console.warn('Hours element not found');
+            }
+
+            if (minutesElement) {
+                minutesElement.textContent = minutes.toString().padStart(2, '0');
+                console.log('Updated minutes element:', minutes);
+            } else {
+                console.warn('Minutes element not found');
+            }
+
+            if (secondsElement) {
+                secondsElement.textContent = seconds.toString().padStart(2, '0');
+                console.log('Updated seconds element:', seconds);
+            } else {
+                console.warn('Seconds element not found');
+            }
+
+            // Make sure the countdown timer container is visible
+            const countdownTimer = document.querySelector('.countdown-timer');
+            if (countdownTimer) {
+                countdownTimer.style.display = 'flex';
+            }
+
         } else {
+            console.log('Wedding day has arrived!');
             // Only show celebration message when the wedding day has actually arrived
             const daysElement = document.getElementById('days');
             const hoursElement = document.getElementById('hours');
@@ -56,9 +95,13 @@ function initCountdown() {
     }
 
     // Initial update
+    console.log('Initializing countdown...');
     updateCountdown();
     // Update every second
-    setInterval(updateCountdown, 1000);
+    const intervalId = setInterval(updateCountdown, 1000);
+
+    // Store interval ID for potential cleanup
+    window.countdownInterval = intervalId;
 }
 
 // Smooth Scrolling for Navigation
@@ -66,7 +109,36 @@ function initSmoothScrolling() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+
+            if (target) {
+                const headerOffset = 80;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Update URL hash without jumping
+                if (history.pushState) {
+                    history.pushState(null, null, targetId);
+                } else {
+                    location.hash = targetId;
+                }
+            } else {
+                console.warn(`Target element ${targetId} not found`);
+            }
+        });
+    });
+
+    // Also handle direct hash navigation on page load
+    if (window.location.hash) {
+        setTimeout(() => {
+            const target = document.querySelector(window.location.hash);
             if (target) {
                 const headerOffset = 80;
                 const elementPosition = target.getBoundingClientRect().top;
@@ -77,8 +149,8 @@ function initSmoothScrolling() {
                     behavior: 'smooth'
                 });
             }
-        });
-    });
+        }, 100);
+    }
 }
 
 // Navbar Scroll Effect
