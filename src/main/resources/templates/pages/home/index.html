@@ -47,9 +47,9 @@
                             <i class="fas fa-globe"></i> <span th:text="#{nav.language}">Language</span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" th:href="@{''(lang=en)}">🇺🇸 English</a></li>
-                            <li><a class="dropdown-item" th:href="@{''(lang=it)}">🇮🇹 Italiano</a></li>
-                            <li><a class="dropdown-item" th:href="@{''(lang=cs)}">🇨🇿 Čeština</a></li>
+                            <li><a class="dropdown-item" th:href="@{/changeLanguage(lang=en)}">🇺🇸 English</a></li>
+                            <li><a class="dropdown-item" th:href="@{/changeLanguage(lang=it)}">🇮🇹 Italiano</a></li>
+                            <li><a class="dropdown-item" th:href="@{/changeLanguage(lang=cs)}">🇨🇿 Čeština</a></li>
                         </ul>
                     </li>
                 </ul>
