@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import wedding.models.dto.GuestDTO;
 import wedding.models.services.GuestService;
 
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller
@@ -16,7 +17,23 @@ public class HomeController {
     private GuestService guestService;
 
     @GetMapping("/")
-    public String home(Model model) {
+    public String index(HttpSession session) {
+        // Check if user is authenticated
+        Boolean authenticated = (Boolean) session.getAttribute("authenticated");
+        if (authenticated == null || !authenticated) {
+            return "redirect:/login";
+        }
+        return "redirect:/home";
+    }
+
+    @GetMapping("/home")
+    public String home(HttpSession session, Model model) {
+        // Check if user is authenticated
+        Boolean authenticated = (Boolean) session.getAttribute("authenticated");
+        if (authenticated == null || !authenticated) {
+            return "redirect:/login";
+        }
+
         List<GuestDTO> guests = guestService.getAll();
         model.addAttribute("guest", guests); // Keep as "guest" to match template
         model.addAttribute("guestDTO", new GuestDTO()); // For RSVP form binding

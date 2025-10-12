@@ -11,6 +11,7 @@ import wedding.models.dto.GuestDTO;
 import wedding.models.dto.mappers.GuestMapper;
 import wedding.models.services.GuestService;
 
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 
 @Controller
@@ -22,8 +23,16 @@ public class GuestController {
     @Autowired
     private GuestMapper guestMapper;
 
+    private boolean isAuthenticated(HttpSession session) {
+        Boolean authenticated = (Boolean) session.getAttribute("authenticated");
+        return authenticated != null && authenticated;
+    }
+
     @GetMapping
-    public String renderIndex(Model model) {
+    public String renderIndex(HttpSession session, Model model) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
         List<GuestDTO> guests = guestService.getAll();
         model.addAttribute("guest", guests);
         model.addAttribute("guestDTO", new GuestDTO()); // Add empty form object
@@ -31,7 +40,10 @@ public class GuestController {
     }
 
     @GetMapping("new")
-    public String renderCreateForm(@ModelAttribute GuestDTO guest, Model model) {
+    public String renderCreateForm(HttpSession session, @ModelAttribute GuestDTO guest, Model model) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
         List<GuestDTO> guests = guestService.getAll();
         model.addAttribute("guest", guests);
         return "pages/home/index";
@@ -39,35 +51,42 @@ public class GuestController {
 
     @PostMapping("new")
     public String createGuest(
+            HttpSession session,
             @Valid @ModelAttribute GuestDTO guest,
             BindingResult result,
             RedirectAttributes redirectAttributes,
             Model model
     ) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
+
         if (result.hasErrors()) {
             List<GuestDTO> guests = guestService.getAll();
             model.addAttribute("guest", guests);
             return "pages/home/index";
         }
 
-//        guestService.create(guest);
-//        redirectAttributes.addFlashAttribute("success", "Guest created successfully!");
-
         try {
             guestService.create(guest);
             redirectAttributes.addFlashAttribute("success", "Guest created successfully!");
-            return "redirect:/";
+            return "redirect:/home";
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error", "An error occurred while creating the guest: " + e.getMessage());
-            return "redirect:/";
+            return "redirect:/home";
         }
     }
 
     @GetMapping("{guestId}")
     public String renderDetail(
+            HttpSession session,
             @PathVariable long guestId,
             Model model
     ) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
+
         GuestDTO guest = guestService.getById(guestId);
         List<GuestDTO> guests = guestService.getAll();
         model.addAttribute("guest", guests);
@@ -78,9 +97,14 @@ public class GuestController {
 
     @GetMapping("editovat/{guestId}")
     public String renderEditForm(
+            HttpSession session,
             @PathVariable Long guestId,
             Model model
     ) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
+
         GuestDTO fetchedGuest = guestService.getById(guestId);
         List<GuestDTO> guests = guestService.getAll();
         model.addAttribute("guest", guests);
@@ -91,12 +115,17 @@ public class GuestController {
 
     @PostMapping("editovat/{guestId}")
     public String editGuest(
+            HttpSession session,
             @PathVariable long guestId,
             @Valid @ModelAttribute GuestDTO guest,
             BindingResult result,
             RedirectAttributes redirectAttributes,
             Model model
     ) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
+
         if (result.hasErrors()) {
             List<GuestDTO> guests = guestService.getAll();
             model.addAttribute("guest", guests);
@@ -108,16 +137,21 @@ public class GuestController {
         guestService.edit(guest);
         redirectAttributes.addFlashAttribute("success", "Guest updated successfully!");
 
-        return "redirect:/";
+        return "redirect:/home";
     }
 
     @DeleteMapping("/{guestId}")
     public String deleteGuest(
+            HttpSession session,
             @PathVariable long guestId,
             RedirectAttributes redirectAttributes
     ) {
+        if (!isAuthenticated(session)) {
+            return "redirect:/login";
+        }
+
         guestService.remove(guestId);
         redirectAttributes.addFlashAttribute("success", "Guest deleted.");
-        return "redirect:/";
+        return "redirect:/home";
     }
 }
