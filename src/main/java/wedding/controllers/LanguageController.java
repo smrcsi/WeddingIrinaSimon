@@ -29,6 +29,9 @@ public class LanguageController {
             case "it":
                 locale = new Locale("it");
                 break;
+            case "ro":
+                locale = new Locale("ro");
+                break;
             case "en":
             default:
                 locale = Locale.ENGLISH;
