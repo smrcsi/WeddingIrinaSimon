@@ -3,8 +3,313 @@
 // Add immediate console log to verify script loading
 console.log('Wedding script loaded successfully!');
 
+// ============================================================================
+// LANGUAGE TRANSLATIONS AND INTERNATIONALIZATION
+// ============================================================================
+
+const translations = {
+    en: {
+        pageTitle: 'Our Wedding - Irina & Simon',
+        brandName: 'Wedding of Irina & Šimon',
+        coupleNames: 'Irina & Simon',
+        home: 'Home',
+        details: 'Wedding Details',
+        timeline: 'Timeline',
+        gallery: 'Gallery',
+        rsvp: 'RSVP',
+        guests: 'Guest List',
+        language: 'Language',
+        heroSubtitle: 'Join us for our special day!',
+        seeDetails: 'See Details',
+        dateTime: 'Date & Time',
+        location: 'Location',
+        dateValue: 'Saturday, 4th July 2026',
+        locationValue: 'Statek na Stránce, Zápy 198, Zápy, Czechia',
+        when: 'When',
+        where: 'Where',
+        dressCode: 'Dress Code',
+        dressCodeValue: 'We kindly request formal / cocktail / semi-formal attire for our celebration.',
+        gifts: 'Gifts',
+        giftInfo: 'Your presence at our wedding is the greatest gift of all, however, if you wish to honor us with a gift, a contribution toward our future together would be greatly appreciated.',
+        viewMap: 'View Map',
+        giftRegistry: 'View Registry',
+        countdownTitle: 'Days Until Our Wedding',
+        countdownDays: 'Days',
+        countdownHours: 'Hours',
+        countdownMinutes: 'Minutes',
+        countdownSeconds: 'Seconds',
+        timelineTitle: 'Wedding Timeline',
+        timelineMeeting: 'Meeting at Statek na Stránce',
+        timelineCeremony: 'Wedding Ceremony',
+        timelineLunch: 'Lunch',
+        timelineGames: 'Games & Newlyweds Photoshoot',
+        timelineCake: 'Cutting Cake',
+        timelineActivities: 'Even More Activities',
+        timelineFirstDance: 'First Dance',
+        timelineEnd: 'End (Approximately)',
+        timelineDisclaimer: 'Please note: The timeline might change.',
+        rsvpGoogleForm: 'RSVP via Google Form',
+        yourName: 'Your Name',
+        willAttend: 'Will you attend?',
+        yes: 'Yes',
+        no: 'No',
+        submitRSVP: 'Submit RSVP',
+        attendance: '',
+        rsvpThankYou: 'Thank you for your RSVP!',
+        guestListEmpty: 'No guests yet.',
+        englishFlag: '🇺🇸 English',
+        czechFlag: '🇨🇿 Čeština',
+        italianFlag: '🇮🇹 Italiano',
+        romanianFlag: '🇷🇴 Română'
+    },
+    cs: {
+        pageTitle: 'Naše svatba - Irina & Simon',
+        brandName: 'Svatba Iriny & Šimona',
+        coupleNames: 'Irina & Simon',
+        home: 'Domů',
+        details: 'Detaily svatby',
+        timeline: 'Časový harmonogram',
+        gallery: 'Galerie',
+        rsvp: 'Potvrzení účasti',
+        guests: 'Seznam hostů',
+        language: 'Jazyk',
+        heroSubtitle: 'Přijďte s námi oslavit náš výjimečný den!',
+        seeDetails: 'Zobrazit podrobnosti',
+        dateTime: 'Datum a čas',
+        location: 'Místo konání',
+        dateValue: 'Sobota, 4. července 2026',
+        locationValue: 'Statek na Stránce, Zápy 198, Zápy, Česká republika',
+        when: 'Kdy',
+        where: 'Kde',
+        dressCode: 'Dress code',
+        dressCodeValue: 'Dovolujeme si vás pozvat v elegantním, koktejlovém nebo pololformálním oblečení.',
+        gifts: 'Dary',
+        giftInfo: 'Vaše přítomnost na naší svatbě je pro nás tím nejcennějším darem. Pokud si však přejete nás obdarovat, velmi by nás potěšil příspěvek na naši společnou budoucnost.',
+        viewMap: 'Zobrazit mapu',
+        giftRegistry: 'Zobrazit seznam darů',
+        countdownTitle: 'Dny do naší svatby',
+        countdownDays: 'Dny',
+        countdownHours: 'Hodiny',
+        countdownMinutes: 'Minuty',
+        countdownSeconds: 'Sekundy',
+        timelineTitle: 'Časový harmonogram svatby',
+        timelineMeeting: 'Setkání na Statku na Stránce',
+        timelineCeremony: 'Svatební obřad',
+        timelineLunch: 'Oběd',
+        timelineGames: 'Hry & Focení novomanželů',
+        timelineCake: 'Krájení dortu',
+        timelineActivities: 'Další aktivity',
+        timelineFirstDance: 'První tanec',
+        timelineEnd: 'Konec (přibližně)',
+        timelineDisclaimer: 'Upozornění: Časový harmonogram se může změnit.',
+        rsvpGoogleForm: 'Potvrdit účast přes Google formulář',
+        yourName: 'Vaše jméno',
+        willAttend: 'Zúčastníte se?',
+        yes: 'Ano',
+        no: 'Ne',
+        submitRSVP: 'Odeslat potvrzení',
+        attendance: '',
+        rsvpThankYou: 'Děkujeme za potvrzení účasti!',
+        guestListEmpty: 'Zatím žádní hosté.',
+        englishFlag: '🇺🇸 English',
+        czechFlag: '🇨🇿 Čeština',
+        italianFlag: '🇮🇹 Italiano',
+        romanianFlag: '🇷🇴 Română'
+    },
+    it: {
+        pageTitle: 'Il nostro matrimonio - Irina & Simon',
+        brandName: 'Matrimonio di Irina & Šimon',
+        coupleNames: 'Irina & Simon',
+        home: 'Home',
+        details: 'Dettagli del matrimonio',
+        timeline: 'Programma',
+        gallery: 'Galleria fotografica',
+        rsvp: 'Conferma presenza',
+        guests: 'Lista degli invitati',
+        language: 'Lingua',
+        heroSubtitle: 'Unisciti a noi per festeggiare il nostro giorno speciale!',
+        seeDetails: 'Vedi dettagli',
+        dateTime: 'Data e ora',
+        location: 'Luogo',
+        dateValue: 'Sabato, 4 luglio 2026',
+        locationValue: 'Statek na Stránce, Zápy 198, Zápy, Repubblica Ceca',
+        when: 'Quando',
+        where: 'Dove',
+        dressCode: 'Dress code',
+        dressCodeValue: 'Vi invitiamo cordialmente ad indossare abbigliamento formale / cocktail / semi-formale per la nostra celebrazione.',
+        gifts: 'Regali',
+        giftInfo: 'La vostra presenza al nostro matrimonio è il dono più prezioso di tutti. Tuttavia, se desiderate onorarci con un regalo, un contributo verso il nostro futuro insieme sarebbe molto apprezzato.',
+        viewMap: 'Visualizza mappa',
+        giftRegistry: 'Visualizza registro',
+        countdownTitle: 'Giorni al nostro matrimonio',
+        countdownDays: 'Giorni',
+        countdownHours: 'Ore',
+        countdownMinutes: 'Minuti',
+        countdownSeconds: 'Secondi',
+        timelineTitle: 'Programma del matrimonio',
+        timelineMeeting: 'Ritrovo a Statek na Stránce',
+        timelineCeremony: 'Cerimonia nuziale',
+        timelineLunch: 'Pranzo',
+        timelineGames: 'Giochi & Servizio fotografico degli sposi',
+        timelineCake: 'Taglio della torta',
+        timelineActivities: 'Altre attività',
+        timelineFirstDance: 'Primo ballo',
+        timelineEnd: 'Fine (circa)',
+        timelineDisclaimer: 'Nota: Il programma potrebbe subire variazioni.',
+        rsvpGoogleForm: 'Conferma presenza tramite Google Form',
+        yourName: 'Il tuo nome',
+        willAttend: 'Parteciperai?',
+        yes: 'Sì',
+        no: 'No',
+        submitRSVP: 'Invia conferma',
+        attendance: '',
+        rsvpThankYou: 'Grazie per la tua conferma!',
+        guestListEmpty: 'Nessun invitato ancora.',
+        englishFlag: '🇺🇸 English',
+        czechFlag: '🇨🇿 Čeština',
+        italianFlag: '🇮🇹 Italiano',
+        romanianFlag: '🇷🇴 Română'
+    },
+    ro: {
+        pageTitle: 'Nunta noastră - Irina & Simon',
+        brandName: 'Nunta Irinei & Șimonului',
+        coupleNames: 'Irina & Simon',
+        home: 'Acasă',
+        details: 'Detalii nuntă',
+        timeline: 'Program',
+        gallery: 'Galerie foto',
+        rsvp: 'Confirmare participare',
+        guests: 'Lista invitaților',
+        language: 'Limba',
+        heroSubtitle: 'Vă invităm să sărbătoriți alături de noi această zi specială!',
+        seeDetails: 'Vezi detalii',
+        dateTime: 'Data și ora',
+        location: 'Locație',
+        dateValue: 'Sâmbătă, 4 iulie 2026',
+        locationValue: 'Statek na Stránce, Zápy 198, Zápy, Republica Cehă',
+        when: 'Când',
+        where: 'Unde',
+        dressCode: 'Dress code',
+        dressCodeValue: 'Vă invităm cordial să purtați ținută formală / cocktail / semi-formală pentru celebrarea noastră.',
+        gifts: 'Cadouri',
+        giftInfo: 'Prezența voastră la nunta noastră este cel mai prețios cadou pentru noi. Cu toate acestea, dacă doriti să ne onorați cu un cadou, o contribuție către viitorul nostru comun ar fi foarte apreciată.',
+        viewMap: 'Vizualizează hartă',
+        giftRegistry: 'Vizualizează lista de cadouri',
+        countdownTitle: 'Zile până la nunta noastră',
+        countdownDays: 'Zile',
+        countdownHours: 'Ore',
+        countdownMinutes: 'Minute',
+        countdownSeconds: 'Secunde',
+        timelineTitle: 'Programul nunții',
+        timelineMeeting: 'Întâlnire la Statek na Stránce',
+        timelineCeremony: 'Ceremonia nunții',
+        timelineLunch: 'Prânz',
+        timelineGames: 'Jocuri & Ședință foto mirii',
+        timelineCake: 'Tăierea tortului',
+        timelineActivities: 'Mai multe activități',
+        timelineFirstDance: 'Primul dans',
+        timelineEnd: 'Sfârșit (aproximativ)',
+        timelineDisclaimer: 'Notă: Programul se poate schimba.',
+        rsvpGoogleForm: 'Confirmă participarea prin Google Form',
+        yourName: 'Numele tău',
+        willAttend: 'Vei participa?',
+        yes: 'Da',
+        no: 'Nu',
+        submitRSVP: 'Trimite confirmarea',
+        attendance: '',
+        rsvpThankYou: 'Vă mulțumim pentru confirmare!',
+        guestListEmpty: 'Niciun invitat încă.',
+        englishFlag: '🇺🇸 English',
+        czechFlag: '🇨🇿 Čeština',
+        italianFlag: '🇮🇹 Italiano',
+        romanianFlag: '🇷🇴 Română'
+    }
+};
+
+/**
+ * Set the current language and update all UI elements
+ * @param {string} lang - Language code: 'en', 'cs', 'it', 'ro'
+ */
+function setLanguage(lang) {
+    localStorage.setItem('lang', lang);
+
+    // Update all elements with data-i18n attribute
+    for (const key in translations[lang]) {
+        // Update text content
+        document.querySelectorAll(`[data-i18n="${key}"]`).forEach(el => {
+            el.textContent = translations[lang][key];
+        });
+
+        // Update placeholders
+        document.querySelectorAll(`[data-i18n-placeholder="${key}"]`).forEach(el => {
+            el.placeholder = translations[lang][key];
+        });
+
+        // Update select options
+        document.querySelectorAll(`[data-i18n-select] option[data-i18n="${key}"]`).forEach(option => {
+            option.textContent = translations[lang][key];
+        });
+    }
+
+    // Update dropdown label
+    document.querySelectorAll('.nav-item.dropdown .nav-link span[data-i18n="language"]').forEach(el => {
+        el.textContent = translations[lang].language;
+    });
+
+    // Highlight selected language in dropdown
+    document.querySelectorAll('.nav-item.dropdown .dropdown-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('onclick') === `setLanguage('${lang}')`) {
+            item.classList.add('active');
+        }
+    });
+
+    // Update RSVP message if present
+    const rsvpMsg = document.getElementById('rsvpMessage');
+    if (rsvpMsg && rsvpMsg.textContent.trim()) {
+        rsvpMsg.textContent = translations[lang].rsvpThankYou;
+    }
+
+    // Update guest list if function exists
+    if (typeof renderGuestList === 'function') renderGuestList();
+
+    // Update page title
+    document.title = translations[lang].pageTitle;
+
+    console.log(`Language changed to: ${lang}`);
+}
+
+/**
+ * Initialize language system on page load
+ */
+function initLanguageSystem() {
+    const lang = localStorage.getItem('lang') || 'en';
+    setLanguage(lang);
+
+    // Highlight selected language on load
+    document.querySelectorAll('.nav-item.dropdown .dropdown-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('onclick') === `setLanguage('${lang}')`) {
+            item.classList.add('active');
+        }
+    });
+
+    console.log('Language system initialized with language:', lang);
+}
+
+// Make setLanguage globally available for onclick handlers
+window.setLanguage = setLanguage;
+
+// ============================================================================
+// DOM CONTENT LOADED - MAIN INITIALIZATION
+// ============================================================================
+
 document.addEventListener('DOMContentLoaded', function() {
     console.log('DOM loaded, initializing wedding components...');
+
+    // Initialize language system first
+    initLanguageSystem();
+
     // Initialize all components
     initCountdown();
     initSmoothScrolling();
@@ -19,8 +324,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Countdown Timer
 function initCountdown() {
-    // Set wedding date to July 4, 2026 at 12:00 PM (noon)
-    const weddingDate = new Date('2026-07-04T12:00:00').getTime();
+    // Set wedding date to July 4, 2026 at 12:30 PM
+    const weddingDate = new Date('2026-07-04T12:30:00').getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
