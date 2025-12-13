@@ -343,8 +343,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Countdown Timer
 function initCountdown() {
-    // Set wedding date to July 4, 2026 at 12:30 PM
-    const weddingDate = new Date('2026-07-04T12:30:00').getTime();
+    // Set wedding date to July 4, 2026 at 12:30 PM (Central European Summer Time - UTC+2)
+    // Create date in local time by calculating from UTC
+    const weddingDate = new Date(2026, 6, 4, 12, 30, 0, 0).getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
