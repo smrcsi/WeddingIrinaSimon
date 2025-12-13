@@ -654,6 +654,9 @@ footer .text-rose {
         background-attachment: scroll !important;
         background-size: cover !important;
         background-position: center center !important;
+        background-repeat: no-repeat !important;
+        width: 100%;
+        overflow: hidden;
     }
 
     .hero-title {
@@ -785,11 +788,17 @@ footer .text-rose {
 
     /* Hero Section */
     #hero {
-        height: 60vh;
+        height: 100vh;
         background-attachment: scroll !important;
         background-size: cover !important;
         background-position: center center !important;
-        min-height: 400px;
+        background-repeat: no-repeat !important;
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
     }
 
     .hero-title {
