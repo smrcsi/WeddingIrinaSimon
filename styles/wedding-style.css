@@ -897,9 +897,72 @@ footer .text-rose {
 
     /* Timeline */
     .timeline-item {
+        display: block;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .timeline-vertical {
+        padding-left: 80px;
+    }
+
+    .timeline-vertical::before {
+        display: block;
+    }
+
+    .timeline-vertical .timeline-marker {
+        position: absolute;
+        left: -79px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .timeline-vertical .timeline-marker .rounded-circle {
+        width: 20px !important;
+        height: 20px !important;
+        border-width: 3px;
+    }
+
+    .timeline-vertical .timeline-time {
+        position: absolute !important;
+        left: -150px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 60px !important;
+        font-size: 0.9rem !important;
+        text-align: right !important;
+        display: block !important;
+        color: #000 !important;
+        padding: 0;
+        margin: 0 !important;
+    }
+
+    .timeline-vertical .timeline-time h5 {
+        color: #000 !important;
+        font-size: 0.9rem !important;
+        margin: 0 !important;
+        font-weight: bold !important;
+    }
+
+    .timeline-item .card {
+        margin-top: 0;
+    }
+
+    .timeline-item .card-body {
+        padding: 1.2rem;
+    }
+
+    .timeline-item .card-title {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Timeline - MOBILE HORIZONTAL LAYOUT */
+    .timeline-item {
         display: grid;
         grid-template-columns: auto auto 1fr;
-        grid-template-rows: auto auto;
+        grid-template-rows: auto;
         gap: 10px 12px;
         margin-bottom: 25px;
         position: relative;
@@ -915,9 +978,10 @@ footer .text-rose {
     }
 
     .timeline-vertical .timeline-marker {
-        position: relative;
-        left: 0;
-        top: 0;
+        position: relative !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
         grid-row: 1;
         grid-column: 1;
         width: 20px;
