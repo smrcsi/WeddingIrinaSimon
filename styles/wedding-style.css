@@ -337,7 +337,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
     .timeline-vertical {
-        padding-left: 80px;
+        padding-left: 60px;
     }
 
     .timeline-vertical::before {
@@ -345,13 +345,54 @@ h1, h2, h3, h4, h5, h6 {
     }
 
     .timeline-vertical .timeline-marker {
-        left: -79px;
+        left: -59px;
     }
 
     .timeline-vertical .timeline-time {
-        left: -150px;
-        width: 60px;
+        position: static;
+        width: auto;
         font-size: 0.9rem;
+        text-align: left;
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 576px) {
+    .timeline-vertical {
+        padding-left: 50px;
+    }
+
+    .timeline-vertical::before {
+        left: 3px;
+    }
+
+    .timeline-vertical .timeline-marker {
+        left: -49px;
+    }
+
+    .timeline-vertical .timeline-time {
+        position: static;
+        width: auto;
+        font-size: 0.85rem;
+        text-align: left;
+        margin-bottom: 8px;
+        margin-left: 0;
+    }
+
+    .timeline-vertical .timeline-time h5 {
+        font-size: 0.9rem;
+    }
+
+    .timeline-item .card {
+        margin-top: 0;
+    }
+
+    .timeline-item .card-body {
+        padding: 1rem;
+    }
+
+    .timeline-item .card-title {
+        font-size: 0.95rem;
     }
 }
 
