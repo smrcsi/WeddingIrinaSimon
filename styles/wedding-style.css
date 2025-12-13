@@ -833,7 +833,7 @@ footer .text-rose {
         height: 100vh;
         background-attachment: scroll !important;
         background-size: cover !important;
-        background-position: center center !important;
+        background-position: calc(50% + 50px) center !important;
         background-repeat: no-repeat !important;
         width: 100vw;
         position: relative;
