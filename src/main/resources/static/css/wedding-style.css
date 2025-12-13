@@ -1,9 +1,9 @@
 /* Wedding Style CSS */
 
 :root {
-    --rose-color: #e91e63;
-    --rose-light: #f8bbd9;
-    --rose-dark: #ad1457;
+    --rose-color: #C00000;
+    --rose-light: #E60000;
+    --rose-dark: #900000;
     --gold-color: #ffd700;
     --cream-color: #faf6f2;
     --text-dark: #2c3e50;
@@ -52,7 +52,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .section-title {
     font-size: 2.5rem;
-    color: var(--text-dark);
+    color: #C00000;
     margin-bottom: 15px;
     position: relative;
 }
@@ -65,7 +65,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateX(-50%);
     width: 60px;
     height: 3px;
-    background: var(--rose-color);
+    background: #C00000;
     border-radius: 2px;
 }
 
@@ -78,7 +78,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Utility Classes */
 .text-rose {
-    color: var(--rose-color) !important;
+    color: #C00000 !important;
 }
 
 .bg-rose {
@@ -99,19 +99,20 @@ h1, h2, h3, h4, h5, h6 {
     font-family: 'Dancing Script', cursive;
     font-size: 1.8rem;
     font-weight: 700;
-    color: var(--rose-color) !important;
+    color: #C00000 !important;
 }
 
 .navbar-nav .nav-link {
-    font-weight: 500;
+    font-weight: 700;
     margin: 0 10px;
     color: var(--text-dark) !important;
     transition: color 0.3s ease;
     position: relative;
+    font-size: 0.95rem;
 }
 
 .navbar-nav .nav-link:hover {
-    color: var(--rose-color) !important;
+    color: #C00000 !important;
 }
 
 .navbar-nav .nav-link::after {
@@ -121,7 +122,7 @@ h1, h2, h3, h4, h5, h6 {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--rose-color);
+    background: #C00000;
     transition: width 0.3s ease;
 }
 
@@ -207,7 +208,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #countdown h2 {
-    color: var(--rose-dark);
+    color: #C00000;
     font-size: 2.5rem;
     margin-bottom: 2rem;
     letter-spacing: 2px;
@@ -225,23 +226,23 @@ h1, h2, h3, h4, h5, h6 {
     background: white;
     border-radius: 15px;
     padding: 2rem 1.5rem;
-    box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
+    box-shadow: 0 10px 30px rgba(192, 0, 0, 0.15);
     min-width: 120px;
     text-align: center;
     transition: all 0.3s ease;
-    border: 2px solid var(--rose-light);
+    border: 2px solid #C00000;
 }
 
 .countdown-item:hover {
     transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(233, 30, 99, 0.25);
-    border-color: var(--rose-color);
+    box-shadow: 0 15px 40px rgba(192, 0, 0, 0.25);
+    border-color: #C00000;
 }
 
 .countdown-value {
     font-size: 3rem;
     font-weight: bold;
-    color: var(--rose-color);
+    color: #C00000;
     font-family: 'Playfair Display', serif;
     line-height: 1;
     margin-bottom: 0.5rem;
@@ -282,7 +283,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 0;
     bottom: 0;
     width: 2px;
-    background: var(--rose-color);
+    background: #C00000;
 }
 
 .timeline-item {
@@ -304,7 +305,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 10px;
     bottom: 10px;
     width: 3px;
-    background: linear-gradient(to bottom, var(--rose-light), var(--rose-color));
+    background: linear-gradient(to bottom, #E60000, #C00000);
     border-radius: 2px;
 }
 
@@ -322,7 +323,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .timeline-vertical .timeline-marker .rounded-circle {
     background: white !important;
-    border: 4px solid var(--rose-color);
+    border: 4px solid #C00000;
     box-shadow: 0 0 0 3px white;
 }
 
@@ -360,14 +361,14 @@ h1, h2, h3, h4, h5, h6 {
     top: 0;
     width: 40px;
     height: 40px;
-    background: var(--rose-color);
+    background: #C00000;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-size: 1.2rem;
-    box-shadow: 0 0 0 4px white, 0 0 0 6px var(--rose-light);
+    box-shadow: 0 0 0 4px white, 0 0 0 6px #E60000;
 }
 
 .timeline-item h4 {
@@ -415,14 +416,14 @@ h1, h2, h3, h4, h5, h6 {
 .detail-icon {
     width: 80px;
     height: 80px;
-    background: var(--rose-light);
+    background: #FFE6E6;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
     font-size: 2rem;
-    color: var(--rose-color);
+    color: #C00000;
 }
 
 .detail-card h4 {
@@ -453,6 +454,18 @@ h1, h2, h3, h4, h5, h6 {
 
 .gallery-item:hover img {
     transform: scale(1.1);
+}
+
+/* Gallery Section */
+#gallery .col-md-3 img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+#gallery .col-md-3 {
+    overflow: hidden;
 }
 
 /* RSVP Section */
@@ -525,19 +538,19 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary {
-    background: linear-gradient(45deg, var(--rose-color), var(--rose-dark));
+    background: linear-gradient(45deg, #C00000, #900000);
     color: white;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(45deg, var(--rose-dark), var(--rose-color));
+    background: linear-gradient(45deg, #900000, #C00000);
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(233, 30, 99, 0.3);
+    box-shadow: 0 10px 20px rgba(192, 0, 0, 0.3);
 }
 
 .btn-light {
     background: white;
-    color: var(--rose-color);
+    color: #C00000;
     border: 2px solid white;
 }
 
@@ -548,13 +561,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-outline-primary {
-    border-color: var(--rose-color);
-    color: var(--rose-color);
+    border-color: #C00000;
+    color: #C00000;
 }
 
 .btn-outline-primary:hover {
-    background: var(--rose-color);
-    border-color: var(--rose-color);
+    background: #C00000;
+    border-color: #C00000;
     color: white;
 }
 
@@ -591,8 +604,8 @@ footer .text-rose {
     background: white;
     border-radius: 15px;
     padding: 1rem;
-    box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
-    border: 2px solid var(--rose-light);
+    box-shadow: 0 10px 30px rgba(192, 0, 0, 0.15);
+    border: 2px solid #C00000;
     height: 100%;
     display: flex;
     align-items: center;
@@ -603,8 +616,8 @@ footer .text-rose {
 
 .dress-image-container:hover {
     transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(233, 30, 99, 0.25);
-    border-color: var(--rose-color);
+    box-shadow: 0 15px 40px rgba(192, 0, 0, 0.25);
+    border-color: #C00000;
 }
 
 .dress-image {
