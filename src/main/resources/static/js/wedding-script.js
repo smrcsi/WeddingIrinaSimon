@@ -7,11 +7,19 @@ console.log('Wedding script loaded successfully!');
 // LANGUAGE TRANSLATIONS AND INTERNATIONALIZATION
 // ============================================================================
 
+// RSVP Form Links for each language
+const rsvpLinks = {
+    en: 'https://docs.google.com/forms/d/1bmfXzMgmtb20Alfc8ReyL54cl1gTJKAfpBBxiyhilFE/edit',
+    cs: 'https://docs.google.com/forms/d/1tbDkwlVcVmyABt1kvurZ1z_hE_EaAV6csKGCOrhL8tA/edit',
+    it: 'https://docs.google.com/forms/d/16sZtmwbuLSLEXSbL5Pn0VNtsMQKK0P-KFW-VsjKclWI/edit',
+    ro: 'https://docs.google.com/forms/d/1tltlrYK7O5Dw4UdvfU1cxYkM--Gcl7gDQ-voyZjp--E/edit'
+};
+
 const translations = {
     en: {
-        pageTitle: 'Our Wedding - Irina & Simon',
+        pageTitle: 'Our Wedding - Irina & Šimon',
         brandName: 'Wedding of Irina & Šimon',
-        coupleNames: 'Irina & Simon',
+        coupleNames: 'Irina & Šimon',
         home: 'Home',
         details: 'Wedding Details',
         timeline: 'Timeline',
@@ -39,6 +47,7 @@ const translations = {
         countdownMinutes: 'Minutes',
         countdownSeconds: 'Seconds',
         timelineTitle: 'Wedding Timeline',
+        timelineMeetingTime: 'Meeting at 12:30',
         timelineMeeting: 'Meeting at Statek na Stránce',
         timelineCeremony: 'Wedding Ceremony',
         timelineLunch: 'Lunch',
@@ -63,16 +72,15 @@ const translations = {
         romanianFlag: '🇷🇴 Română'
     },
     cs: {
-        pageTitle: 'Naše svatba - Irina & Simon',
+        pageTitle: 'Naše svatba - Irina & Šimon',
         brandName: 'Svatba Iriny & Šimona',
-        coupleNames: 'Irina & Simon',
+        coupleNames: 'Irina & Šimon',
         home: 'Domů',
         details: 'Detaily svatby',
         timeline: 'Časový harmonogram',
         gallery: 'Galerie',
         rsvp: 'Potvrzení účasti',
         guests: 'Seznam hostů',
-        language: 'Jazyk',
         heroSubtitle: 'Přijďte s námi oslavit náš výjimečný den!',
         seeDetails: 'Zobrazit podrobnosti',
         dateTime: 'Datum a čas',
@@ -93,6 +101,7 @@ const translations = {
         countdownMinutes: 'Minuty',
         countdownSeconds: 'Sekundy',
         timelineTitle: 'Časový harmonogram svatby',
+        timelineMeetingTime: 'Setkání v 12:30',
         timelineMeeting: 'Setkání na Statku na Stránce',
         timelineCeremony: 'Svatební obřad',
         timelineLunch: 'Oběd',
@@ -117,9 +126,9 @@ const translations = {
         romanianFlag: '🇷🇴 Română'
     },
     it: {
-        pageTitle: 'Il nostro matrimonio - Irina & Simon',
+        pageTitle: 'Il nostro matrimonio - Irina & Šimon',
         brandName: 'Matrimonio di Irina & Šimon',
-        coupleNames: 'Irina & Simon',
+        coupleNames: 'Irina & Šimon',
         home: 'Home',
         details: 'Dettagli del matrimonio',
         timeline: 'Programma',
@@ -127,7 +136,7 @@ const translations = {
         rsvp: 'Conferma presenza',
         guests: 'Lista degli invitati',
         language: 'Lingua',
-        heroSubtitle: 'Unisciti a noi per festeggiare il nostro giorno speciale!',
+        heroSubtitle: 'Unitevi a noi per il nostro giorno speciale!',
         seeDetails: 'Vedi dettagli',
         dateTime: 'Data e ora',
         location: 'Luogo',
@@ -147,6 +156,7 @@ const translations = {
         countdownMinutes: 'Minuti',
         countdownSeconds: 'Secondi',
         timelineTitle: 'Programma del matrimonio',
+        timelineMeetingTime: 'Ritrovo alle 12:30',
         timelineMeeting: 'Ritrovo a Statek na Stránce',
         timelineCeremony: 'Cerimonia nuziale',
         timelineLunch: 'Pranzo',
@@ -171,9 +181,9 @@ const translations = {
         romanianFlag: '🇷🇴 Română'
     },
     ro: {
-        pageTitle: 'Nunta noastră - Irina & Simon',
+        pageTitle: 'Nunta noastră - Irina & Šimon',
         brandName: 'Nunta Irinei & Șimonului',
-        coupleNames: 'Irina & Simon',
+        coupleNames: 'Irina & Šimon',
         home: 'Acasă',
         details: 'Detalii nuntă',
         timeline: 'Program',
@@ -181,7 +191,7 @@ const translations = {
         rsvp: 'Confirmare participare',
         guests: 'Lista invitaților',
         language: 'Limba',
-        heroSubtitle: 'Vă invităm să sărbătoriți alături de noi această zi specială!',
+        heroSubtitle: 'Alăturați-vă nouă în ziua noastră specială!',
         seeDetails: 'Vezi detalii',
         dateTime: 'Data și ora',
         location: 'Locație',
@@ -201,6 +211,7 @@ const translations = {
         countdownMinutes: 'Minute',
         countdownSeconds: 'Secunde',
         timelineTitle: 'Programul nunții',
+        timelineMeetingTime: 'Întâlnire la 12:30',
         timelineMeeting: 'Întâlnire la Statek na Stránce',
         timelineCeremony: 'Ceremonia nunții',
         timelineLunch: 'Prânz',
@@ -275,6 +286,13 @@ function setLanguage(lang) {
 
     // Update page title
     document.title = translations[lang].pageTitle;
+
+    // Update RSVP button link based on language
+    const rsvpButton = document.querySelector('a[data-i18n="rsvpGoogleForm"]');
+    if (rsvpButton && rsvpLinks[lang]) {
+        rsvpButton.href = rsvpLinks[lang];
+        console.log(`RSVP link updated to: ${rsvpLinks[lang]}`);
+    }
 
     console.log(`Language changed to: ${lang}`);
 }
