@@ -632,8 +632,27 @@ footer .text-rose {
     transform: scale(1.05);
 }
 
-/* Responsive Design */
+/* Responsive Design - Tablet (768px and below) */
 @media (max-width: 768px) {
+    /* Navigation */
+    .navbar {
+        padding: 10px 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 5px 0;
+        font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    #hero {
+        height: 70vh;
+    }
+
     .hero-title {
         font-size: 3rem;
     }
@@ -642,23 +661,35 @@ footer .text-rose {
         font-size: 1.5rem;
     }
 
+    /* Section Titles */
     .section-title {
         font-size: 2rem;
     }
 
-    .countdown-timer {
-        gap: 15px;
-    }
-
-    .time-unit {
-        min-width: 80px;
-        padding: 20px 15px;
-    }
-
-    .time-unit span {
+    #countdown h2 {
         font-size: 2rem;
     }
 
+    /* Countdown Timer */
+    .countdown-timer {
+        gap: 15px;
+        padding: 0 10px;
+    }
+
+    .countdown-item {
+        min-width: 100px;
+        padding: 1.5rem 1rem;
+    }
+
+    .countdown-value {
+        font-size: 2.5rem;
+    }
+
+    .countdown-label {
+        font-size: 0.85rem;
+    }
+
+    /* Timeline */
     .story-timeline {
         padding-left: 20px;
     }
@@ -674,10 +705,21 @@ footer .text-rose {
         font-size: 1rem;
     }
 
-    .navbar-nav .nav-link {
-        margin: 5px 0;
+    .timeline-vertical {
+        padding-left: 60px;
     }
 
+    .timeline-vertical .timeline-marker {
+        left: -59px;
+    }
+
+    .timeline-vertical .timeline-time {
+        left: -140px;
+        width: 50px;
+        font-size: 0.8rem;
+    }
+
+    /* Details Section */
     .wedding-date {
         padding: 20px;
     }
@@ -685,21 +727,249 @@ footer .text-rose {
     .wedding-date h4 {
         font-size: 1.5rem;
     }
-}
 
-@media (max-width: 576px) {
-    .hero-title {
-        font-size: 2.5rem;
+    .detail-card {
+        padding: 30px 20px;
     }
 
+    .detail-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+
+    .detail-card h4 {
+        font-size: 1.3rem;
+    }
+
+    /* Gallery */
+    #gallery .col-md-3 img {
+        height: 200px;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+
+    /* Forms */
+    .rsvp-form .form-control {
+        padding: 12px;
+    }
+}
+
+/* Responsive Design - Mobile (576px and below) */
+@media (max-width: 576px) {
+    /* General */
+    body {
+        font-size: 0.95rem;
+    }
+
+    /* Navigation */
+    .navbar {
+        padding: 8px 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .navbar-nav .nav-link {
+        margin: 5px 0;
+        font-size: 0.85rem;
+    }
+
+    /* Hero Section */
+    #hero {
+        height: 60vh;
+        background-attachment: scroll;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+        text-shadow: 1px 1px 4px #000;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+
+    /* Section Titles */
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    #countdown h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Countdown Timer */
     .countdown-timer {
         flex-direction: column;
         align-items: center;
+        gap: 12px;
+        padding: 10px;
     }
 
-    .time-unit {
+    .countdown-item {
         width: 100%;
-        max-width: 200px;
+        max-width: 150px;
+        min-width: auto;
+        padding: 1.2rem 1rem;
+    }
+
+    .countdown-value {
+        font-size: 2rem;
+    }
+
+    .countdown-label {
+        font-size: 0.8rem;
+    }
+
+    /* Timeline */
+    .timeline-vertical {
+        padding-left: 50px;
+    }
+
+    .timeline-vertical::before {
+        left: 3px;
+    }
+
+    .timeline-vertical .timeline-marker {
+        left: -49px;
+    }
+
+    .timeline-vertical .timeline-marker .rounded-circle {
+        width: 16px !important;
+        height: 16px !important;
+        border-width: 3px;
+    }
+
+    .timeline-vertical .timeline-time {
+        left: -120px;
+        width: 45px;
+        font-size: 0.75rem;
+    }
+
+    .timeline-item .card {
+        margin-top: 5px;
+    }
+
+    .timeline-item .card-body {
+        padding: 1rem;
+    }
+
+    .timeline-item .card-title {
+        font-size: 1rem;
+    }
+
+    /* Details Section */
+    .detail-card {
+        padding: 20px 15px;
+    }
+
+    .detail-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+
+    .detail-card h4 {
+        font-size: 1.1rem;
+    }
+
+    .detail-card p {
+        font-size: 0.9rem;
+    }
+
+    /* Wedding Date Card */
+    .wedding-date {
+        padding: 15px;
+    }
+
+    .wedding-date h4 {
+        font-size: 1.3rem;
+    }
+
+    /* Gallery */
+    #gallery {
+        padding: 2rem 0.5rem;
+    }
+
+    #gallery .row {
+        margin: 0 -5px;
+    }
+
+    #gallery .col-md-3 {
+        padding: 5px;
+        max-width: 50%;
+    }
+
+    #gallery .col-md-3 img {
+        height: 150px;
+        border-radius: 10px;
+    }
+
+    /* Forms */
+    .rsvp-form {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+    .rsvp-form .form-control {
+        padding: 10px;
+        font-size: 1rem;
+    }
+
+    /* Sections */
+    section {
+        padding: 2rem 0 !important;
+    }
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Text utilities */
+    .text-center {
+        padding: 0 10px;
+    }
+
+    /* Cards */
+    .card {
+        border-radius: 12px;
+    }
+
+    /* Dress Image Container */
+    .dress-image-container {
+        padding: 0.8rem;
+    }
+
+    .dress-image {
+        max-height: 250px;
+    }
+
+    /* Guest List Table */
+    .guest-list {
+        padding: 15px;
+    }
+
+    .table th,
+    .table td {
+        padding: 10px 5px;
+        font-size: 0.9rem;
     }
 }
 
