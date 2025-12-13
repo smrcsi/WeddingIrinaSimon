@@ -897,28 +897,37 @@ footer .text-rose {
 
     /* Timeline */
     .timeline-item {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 30px;
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        grid-template-rows: auto auto;
+        gap: 10px 12px;
+        margin-bottom: 25px;
+        position: relative;
+        align-items: flex-start;
     }
 
     .timeline-vertical {
-        padding-left: 50px;
+        padding-left: 0;
     }
 
     .timeline-vertical::before {
-        left: 3px;
+        display: none;
     }
 
     .timeline-vertical .timeline-marker {
-        position: absolute;
-        left: -49px;
-        top: 30px;
+        position: relative;
+        left: 0;
+        top: 0;
+        grid-row: 1;
+        grid-column: 1;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
     }
 
     .timeline-vertical .timeline-marker .rounded-circle {
-        width: 16px !important;
-        height: 16px !important;
+        width: 20px !important;
+        height: 20px !important;
         border-width: 3px;
     }
 
@@ -927,25 +936,33 @@ footer .text-rose {
         left: 0 !important;
         top: 0 !important;
         transform: none !important;
-        width: 100% !important;
-        font-size: 1rem !important;
-        text-align: left !important;
-        margin-bottom: 15px !important;
-        display: block !important;
+        width: auto !important;
+        font-size: 0.9rem !important;
+        text-align: center !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
         color: #000 !important;
-        order: -1;
         padding: 0;
+        margin: 0 !important;
+        grid-row: 1;
+        grid-column: 2;
+        white-space: nowrap;
+        min-width: 45px;
     }
 
     .timeline-vertical .timeline-time h5 {
         color: #000 !important;
-        font-size: 1rem !important;
+        font-size: 0.9rem !important;
         margin: 0 !important;
         font-weight: bold !important;
     }
 
     .timeline-item .card {
-        margin-top: 0;
+        grid-row: 1;
+        grid-column: 3;
+        margin: 0;
+        width: 100%;
     }
 
     .timeline-item .card-body {
@@ -953,7 +970,8 @@ footer .text-rose {
     }
 
     .timeline-item .card-title {
-        font-size: 1rem;
+        font-size: 0.95rem;
+        margin: 0;
     }
 
     /* Details Section */
