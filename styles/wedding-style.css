@@ -333,6 +333,7 @@ h1, h2, h3, h4, h5, h6 {
     top: 50%;
     transform: translateY(-50%);
     width: 80px;
+    text-align: right;
 }
 
 @media (max-width: 768px) {
@@ -898,6 +899,7 @@ footer .text-rose {
     .timeline-item {
         display: flex;
         flex-direction: column;
+        margin-bottom: 30px;
     }
 
     .timeline-vertical {
@@ -911,7 +913,7 @@ footer .text-rose {
     .timeline-vertical .timeline-marker {
         position: absolute;
         left: -49px;
-        top: 50px;
+        top: 30px;
     }
 
     .timeline-vertical .timeline-marker .rounded-circle {
@@ -928,7 +930,7 @@ footer .text-rose {
         width: 100% !important;
         font-size: 1rem !important;
         text-align: left !important;
-        margin-bottom: 12px !important;
+        margin-bottom: 15px !important;
         display: block !important;
         color: #000 !important;
         order: -1;
