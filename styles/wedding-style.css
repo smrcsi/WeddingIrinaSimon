@@ -32,6 +32,10 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
 }
 
+h2 {
+    font-size: 3.5rem;
+}
+
 .hero-title {
     font-family: 'Dancing Script', cursive;
     font-size: 4.5rem;
@@ -209,7 +213,7 @@ h1, h2, h3, h4, h5, h6 {
 
 #countdown h2 {
     color: #C00000;
-    font-size: 2.5rem;
+    font-size: 3.5rem;
     margin-bottom: 2rem;
     letter-spacing: 2px;
 }
@@ -870,6 +874,11 @@ footer .text-rose {
     #countdown h2 {
         font-size: 1.6rem;
         margin-bottom: 1.5rem;
+    }
+
+    /* Details Section */
+    #details {
+        padding: 2rem 1rem !important;
     }
 
     /* Countdown Timer */
