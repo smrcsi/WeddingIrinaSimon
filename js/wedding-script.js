@@ -11,8 +11,7 @@ console.log('Wedding script loaded successfully!');
 const rsvpLinks = {
     en: 'https://docs.google.com/forms/d/1bmfXzMgmtb20Alfc8ReyL54cl1gTJKAfpBBxiyhilFE/edit',
     cs: 'https://docs.google.com/forms/d/1tbDkwlVcVmyABt1kvurZ1z_hE_EaAV6csKGCOrhL8tA/edit',
-    it: 'https://docs.google.com/forms/d/16sZtmwbuLSLEXSbL5Pn0VNtsMQKK0P-KFW-VsjKclWI/edit',
-    ro: 'https://docs.google.com/forms/d/1tltlrYK7O5Dw4UdvfU1cxYkM--Gcl7gDQ-voyZjp--E/edit'
+    it: 'https://docs.google.com/forms/d/16sZtmwbuLSLEXSbL5Pn0VNtsMQKK0P-KFW-VsjKclWI/edit'
 };
 
 const translations = {
@@ -38,7 +37,7 @@ const translations = {
         dressCode: 'Dress Code',
         dressCodeValue: 'We kindly request formal / cocktail / semi-formal attire for our celebration.',
         gifts: 'Gifts',
-        giftInfo: 'Your presence at our wedding is the greatest gift of all. However, if you wish to honor us with a gift, something you made with love or a contribution to our honeymoon would help us create lifelong memories.',
+        giftInfo: 'Your presence at our wedding is the greatest gift of all. However, if you wish to honor us with a gift, something you made with love or a contribution to our honeymoon would help us create lifelong memories. Gifts can also be sent via bank transfer.',
         viewMap: 'View Map',
         giftRegistry: 'View Registry',
         countdownTitle: 'Days Until Our Wedding',
@@ -52,9 +51,10 @@ const translations = {
         timelineCeremony: 'Wedding Ceremony',
         timelineLunch: 'Lunch',
         timelineGames: 'Games & Newlyweds Photoshoot',
-        timelineCake: 'Cutting Cake',
-        timelineActivities: 'Even More Activities',
+        timelineFlowerThrow: 'Wedding Bouquet Toss',
+        timelineCake: 'Wedding Cake',
         timelineFirstDance: 'First Dance',
+        timelineGamesDancing: 'Wedding Games & Dancing',
         timelineEnd: 'End (Approximately)',
         timelineDisclaimer: 'Please note: The timeline might change.',
         rsvpGoogleForm: 'RSVP via Google Form',
@@ -68,8 +68,7 @@ const translations = {
         guestListEmpty: 'No guests yet.',
         englishFlag: '🇺🇸 English',
         czechFlag: '🇨🇿 Čeština',
-        italianFlag: '🇮🇹 Italiano',
-        romanianFlag: '🇷🇴 Română'
+        italianFlag: '🇮🇹 Italiano'
     },
     cs: {
         pageTitle: 'Naše svatba - Irina & Šimon',
@@ -93,7 +92,7 @@ const translations = {
         dressCode: 'Dress code',
         dressCodeValue: 'Dovolujeme si vás pozvat v elegantním, koktejlovém nebo pololformálním oblečení.',
         gifts: 'Dary',
-        giftInfo: 'Vaše přítomnost na naší svatbě je pro nás tím nejcennějším darem. Pokud nás však chcete obdarovat, potěší nás něco, co jste vytvořili s láskou, nebo příspěvek na naši svatební cestu, který nám pomůže vytvořit vzpomínky na celý život.',
+        giftInfo: 'Vaše přítomnost na naší svatbě je pro nás tím nejcennějším darem. Pokud nás však chcete obdarovat, potěší nás něco, co jste vytvořili s láskou, nebo příspěvek na naši svatební cestu, který nám pomůže vytvořit vzpomínky na celý život. Dary lze také zaslat bankovním převodem.',
         viewMap: 'Zobrazit mapu',
         giftRegistry: 'Zobrazit seznam darů',
         countdownTitle: 'Dny do naší svatby',
@@ -107,9 +106,10 @@ const translations = {
         timelineCeremony: 'Svatební obřad',
         timelineLunch: 'Oběd',
         timelineGames: 'Hry & Focení novomanželů',
-        timelineCake: 'Krájení dortu',
-        timelineActivities: 'Další aktivity',
+        timelineFlowerThrow: 'Házení svatební kytice',
+        timelineCake: 'Svatební dort',
         timelineFirstDance: 'První tanec',
+        timelineGamesDancing: 'Svatební hry & Tanec',
         timelineEnd: 'Konec (přibližně)',
         timelineDisclaimer: 'Upozornění: Časový harmonogram se může změnit.',
         rsvpGoogleForm: 'Potvrdit účast přes Google formulář',
@@ -123,8 +123,7 @@ const translations = {
         guestListEmpty: 'Zatím žádní hosté.',
         englishFlag: '🇺🇸 English',
         czechFlag: '🇨🇿 Čeština',
-        italianFlag: '🇮🇹 Italiano',
-        romanianFlag: '🇷🇴 Română'
+        italianFlag: '🇮🇹 Italiano'
     },
     it: {
         pageTitle: 'Il nostro matrimonio - Irina & Šimon',
@@ -148,7 +147,7 @@ const translations = {
         dressCode: 'Dress code',
         dressCodeValue: 'Abbigliamento formale, cocktail o semi-formale.',
         gifts: 'Regali',
-        giftInfo: 'Il regalo più bello sarà avervi con noi. Se però volete dedicarci un pensiero speciale, saremmo felici di ricevere qualcosa creato da voi con amore o un contributo per la nostra luna di miele, che ci aiuterà a costruire ricordi indimenticabili per tutta la vita.',
+        giftInfo: 'Il regalo più bello sarà avervi con noi. Se però volete dedicarci un pensiero speciale, saremmo felici di ricevere qualcosa creato da voi con amore o un contributo per la nostra luna di miele, che ci aiuterà a costruire ricordi indimenticabili per tutta la vita. I regali possono anche essere inviati tramite bonifico bancario.',
         viewMap: 'Visualizza mappa',
         giftRegistry: 'Visualizza registro',
         countdownTitle: 'Giorni al nostro matrimonio',
@@ -162,9 +161,10 @@ const translations = {
         timelineCeremony: 'Cerimonia',
         timelineLunch: 'Pranzo',
         timelineGames: 'Giochi e servizio fotografico degli sposi',
-        timelineCake: 'Taglio della torta',
-        timelineActivities: 'Proseguimento dei festeggiamenti e attività',
+        timelineFlowerThrow: 'Lancio del bouquet nuziale',
+        timelineCake: 'Torta nuziale',
         timelineFirstDance: 'Primo ballo',
+        timelineGamesDancing: 'Giochi nuziali & Balli',
         timelineEnd: 'Fine dei festeggiamenti (circa)',
         timelineDisclaimer: 'Nota: Il programma potrebbe subire leggere variazioni.',
         rsvpGoogleForm: 'Conferma presenza tramite Google Form',
@@ -178,69 +178,13 @@ const translations = {
         guestListEmpty: 'Nessun invitato ancora.',
         englishFlag: '🇺🇸 English',
         czechFlag: '🇨🇿 Čeština',
-        italianFlag: '🇮🇹 Italiano',
-        romanianFlag: '🇷🇴 Română'
-    },
-    ro: {
-        pageTitle: 'Nunta noastră - Irina & Šimon',
-        brandName: 'Nunta Irinei & Șimonului',
-        coupleNames: 'Irina & Šimon',
-        home: 'Acasă',
-        details: 'Detalii nuntă',
-        timeline: 'Program',
-        gallery: 'Galerie foto',
-        rsvp: 'Confirmare participare',
-        guests: 'Lista invitaților',
-        language: 'Limba',
-        heroSubtitle: 'Alăturați-vă nouă în ziua noastră specială!',
-        seeDetails: 'Vezi detalii',
-        dateTime: 'Data și ora',
-        location: 'Locație',
-        dateValue: 'Sâmbătă, 4 iulie 2026',
-        locationValue: 'Statek na Stránce, Zápy 198, Zápy, Republica Cehă',
-        when: 'Când',
-        where: 'Unde',
-        dressCode: 'Dress code',
-        dressCodeValue: 'Vă invităm cordial să purtați ținută formală / cocktail / semi-formală pentru celebrarea noastră.',
-        gifts: 'Cadouri',
-        giftInfo: 'Prezența voastră la nunta noastră este cel mai prețios cadou pentru noi. Cu toate acestea, dacă doriti să ne onorați cu un cadou, ceva pe care l-ați creat cu iubire sau o contribuție pentru luna noastră de miere ne-ar ajuta să creăm amintiri neuitabile.',
-        viewMap: 'Vizualizează hartă',
-        giftRegistry: 'Vizualizează lista de cadouri',
-        countdownTitle: 'Zile până la nunta noastră',
-        countdownDays: 'Zile',
-        countdownHours: 'Ore',
-        countdownMinutes: 'Minute',
-        countdownSeconds: 'Secunde',
-        timelineTitle: 'Programul nunții',
-        timelineMeetingTime: 'Întâlnire la 12:30',
-        timelineMeeting: 'Întâlnire la Statek na Stránce',
-        timelineCeremony: 'Ceremonia nunții',
-        timelineLunch: 'Prânz',
-        timelineGames: 'Jocuri & Ședință foto mirii',
-        timelineCake: 'Tăierea tortului',
-        timelineActivities: 'Mai multe activități',
-        timelineFirstDance: 'Primul dans',
-        timelineEnd: 'Sfârșit (aproximativ)',
-        timelineDisclaimer: 'Notă: Programul se poate schimba.',
-        rsvpGoogleForm: 'Confirmă participarea prin Google Form',
-        yourName: 'Numele tău',
-        willAttend: 'Vei participa?',
-        yes: 'Da',
-        no: 'Nu',
-        submitRSVP: 'Trimite confirmarea',
-        attendance: '',
-        rsvpThankYou: 'Vă mulțumim pentru confirmare!',
-        guestListEmpty: 'Niciun invitat încă.',
-        englishFlag: '🇺🇸 English',
-        czechFlag: '🇨🇿 Čeština',
-        italianFlag: '🇮🇹 Italiano',
-        romanianFlag: '🇷🇴 Română'
+        italianFlag: '🇮🇹 Italiano'
     }
 };
 
 /**
  * Set the current language and update all UI elements
- * @param {string} lang - Language code: 'en', 'cs', 'it', 'ro'
+ * @param {string} lang - Language code: 'en', 'cs', 'it'
  */
 function setLanguage(lang) {
     localStorage.setItem('lang', lang);
@@ -302,7 +246,8 @@ function setLanguage(lang) {
  * Initialize language system on page load
  */
 function initLanguageSystem() {
-    const lang = localStorage.getItem('lang') || 'en';
+    let lang = localStorage.getItem('lang') || 'en';
+    if (!translations[lang]) lang = 'en';
     setLanguage(lang);
 
     // Highlight selected language on load
